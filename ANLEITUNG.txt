@@ -1,0 +1,70 @@
+GEMEINSAMER HAUPTORDNER – RELATIVE DATENPFADE UND DATUMSFIX
+
+Dieses Paket ist ein Update fuer den bestehenden Backtest-Ordner,
+kein vollstaendiges neues Trading-System. Vorhandene Dateien sichern.
+
+ERWARTETE STRUKTUR (Beispielnamen)
+Trading-Projekt/
+    backtest-lab/
+        main.py
+        config.py
+        data_loader.py          <- vollstaendig ersetzen
+        pruefe_laden.py          <- neu
+        DATEN_PRUEFEN.bat        <- neu
+        strategies/
+        output/datenpruefung/
+    nq-daten/
+        nq-5m.zip
+        NQ_daily_2016_2025.csv
+    dashboard/
+        START.bat
+        app.py
+        static/
+        data/
+    trading-bot/                <- zusaetzliches Handelsprogramm, spaeter
+
+Der Hauptordner darf auch "trading projekt" heissen, und der Backtest-Ordner
+z.B. "backtest lab". Entscheidend: Backtest und Datenordner sind Geschwister.
+Datenordner darf nq-daten, nq daten oder nq_daten heissen. Bei mehreren
+passenden nq-5m.zip-Kopien wird abgebrochen statt geraten.
+Keine bestehenden Projektordner durch dieses kleine Update ersetzen!
+
+INSTALLATION
+1. Alle drei Dateien aus diesem Paket IN den vorhandenen Backtest-Ordner
+   kopieren. Nur data_loader.py wird ersetzt. Keine neue Unterebene anlegen.
+2. DATEN_PRUEFEN.bat doppelklicken. Kein Backtest wird gestartet.
+3. Konsolenausgabe oder neuen JSON-Bericht aus output/datenpruefung
+   im Chat senden. Bei Fehler den vollstaendigen Fehlertext senden.
+
+AENDERUNGEN
+Datumsformat %d/%m/%Y %H:%M:%S, Zeitzone fest UTC-6 wie vom Nutzer bestaetigt.
+Keine still entfernten unlesbaren Zeilen. Doppelte Zeitstempel werden nur
+bei identischen OHLCV-Werten zusammengefasst, sonst Abbruch.
+Der Datenpfad ergibt sich aus dem Speicherort der Datei, nicht dem Terminal-
+Arbeitsordner. Kein fest eingebauter Desktop-/Benutzerpfad mehr.
+
+MAIN UND BISHERIGER DATUMSFIX
+Dieses Update enthaelt den Datumsfix im Datenlader bereits. Den alten Loader
+nicht anschliessend aus dem frueheren Datumsfix-ZIP zurueckkopieren!
+main.py bleibt in diesem Paket unveraendert. Die bekannte Yahoo-Fallback-
+Verzweigung kann dort noch stehen. Dieser Loader wirft aber bei Ladefehlern
+eine Exception statt eine leere Tabelle zurueckzugeben; im zuletzt geposteten
+main.py wird daher bei diesen Fehlern abgebrochen und nicht Yahoo geladen.
+Neue Pruefung mit DATEN_PRUEFEN.bat verwenden, nicht main.py --check-data,
+weil die alte main.py diesen Parameter noch nicht besitzt.
+
+DATENPRUEFUNG UND ANDERE PROGRAMME
+Die neue Ladepruefung liegt direkt im Backtest-Ordner. Alten Auditcode und
+alte Berichte aufbewahren; ein alter pruefe_nq_daten.py kann weiterhin einen
+veralteten Standardpfad enthalten. Nicht blind loeschen.
+Das Dashboard findet seine Dateien laut zuletzt geliefertem Servercode
+relativ zu app.py und START.bat relativ zum eigenen Ordner. Bei unveraenderter
+Dateistruktur ist dafuer keine Pfadaenderung noetig. Es liest noch keine echten
+Backtest-Ergebnisse ein.
+Zusaetzliches Handelsprogramm NICHT veraendert: aktuelle Dateien fehlen.
+Dessen Unterordner kann im Hauptordner liegen. Keine Broker-/Livefreigabe.
+
+GRENZEN
+Nur Datums-/OHLCV-/Ladepruefung; Sessions, Kerzenzeitstempel und Rollen offen.
+Keine neue Strategie, keine Kostenmodellkorrektur und kein Gewinnnachweis.
+Pandas/numpy werden wie im bestehenden Backtest benoetigt.

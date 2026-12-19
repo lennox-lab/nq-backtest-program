@@ -1,0 +1,8 @@
+output/
+results/
+data/
+*.zip
+*.csv
+*.xlsx
+__pycache__/
+.env
